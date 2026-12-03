@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { SITE_URL } from "@/lib/site";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -25,7 +26,7 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://toughtopicsmom.com"),
+  metadataBase: new URL(SITE_URL),
   title: "Tough Topics Mom",
   description:
     "Child sexual abuse prevention education for families, from author and speaker Kimberly King.",

@@ -28,6 +28,14 @@ export default function Footer() {
                 </NavLink>
               </li>
             ))}
+            <li>
+              <NavLink
+                link={{ label: "Blog", href: "/blog" }}
+                className="text-sm font-medium text-white/90 transition-colors hover:text-white"
+              >
+                Blog
+              </NavLink>
+            </li>
           </ul>
         </nav>
 

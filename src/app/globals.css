@@ -22,3 +22,39 @@ body {
     font-family: var(--font-playfair), Georgia, serif;
   }
 }
+
+/* Migrated blog post bodies (src/data/blog-posts.ts) are plain HTML. */
+@layer components {
+  .blog-body {
+    @apply text-lg leading-relaxed text-gray-700;
+  }
+  .blog-body > * + * {
+    @apply mt-5;
+  }
+  .blog-body h2 {
+    @apply mt-10 text-2xl font-bold leading-snug text-brand-dark;
+  }
+  .blog-body h3,
+  .blog-body h4 {
+    @apply mt-8 text-xl font-bold text-brand-dark;
+  }
+  .blog-body a {
+    @apply font-medium text-brand-dark underline decoration-brand-light underline-offset-2 hover:text-accent;
+  }
+  .blog-body ul {
+    @apply list-disc space-y-2 pl-6;
+  }
+  .blog-body ol {
+    @apply list-decimal space-y-2 pl-6;
+  }
+  .blog-body blockquote {
+    @apply border-l-4 border-brand pl-5 italic text-brand-dark;
+  }
+  .blog-body figure,
+  .blog-body img {
+    @apply mx-auto my-8 h-auto max-w-full rounded-xl;
+  }
+  .blog-body figure img {
+    @apply my-0;
+  }
+}
