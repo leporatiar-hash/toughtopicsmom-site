@@ -49,7 +49,9 @@ Prepared 2026-12-02 for the switch on 2026-12-03 at 2pm.
 ## At 2pm
 
 ### 1. Deploy (Alex)
-- Merge `wix-migration` → `main` (Vercel deploys automatically). Confirm
+- Merge `wix-migration` → `main`, then run `vercel --prod` from the repo.
+  (This project deploys from the CLI. It isn't connected to GitHub, so
+  pushing alone doesn't deploy.) Confirm
   `https://www.toughtopicsmom.com/blog` and `/sitemap.xml` load.
 
 ### 2. Vercel domains (Alex: `vercel login` first, or use the dashboard)
