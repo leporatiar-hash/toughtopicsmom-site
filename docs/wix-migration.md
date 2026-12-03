@@ -63,6 +63,19 @@ Prepared 2026-12-02 for the switch on 2026-12-03 at 2pm.
   for `www`). Use Vercel's values, not ones from memory, because they can be
   project-specific.
 
+**Done 2026-12-03.** Both domains are attached to `toughtopicsmom-site`. Vercel's
+values for this project:
+
+| Type | Host | Value |
+|---|---|---|
+| A | `@` | `216.198.79.1` |
+| A | `@` | `64.29.17.1` |
+| CNAME | `www` | `a50efdd09b1f9055.vercel-dns-017.com` |
+
+Wix values being replaced: A `@` → `185.230.63.186`, `185.230.63.107`,
+`185.230.63.171`; CNAME `www` → `cdn3.wixdns.net`. When checked, the
+domain had no MX or TXT records.
+
 ### 3. Wix DNS (Mom)
 - Wix → Domains → kimberlykingauthor.com → Manage DNS Records.
 - **A record (@)**: change to Vercel's IP. Delete any *other* A records on `@`.
