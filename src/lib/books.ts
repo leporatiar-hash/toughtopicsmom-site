@@ -30,12 +30,8 @@ export const books: Book[] = [
     featured: true,
     buyLinks: [
       {
-        label: "Buy on Bookshop.org",
-        url: "https://bookshop.org/p/books/i-said-no-a-kid-to-kid-guide-to-keeping-private-parts-private-kimberly-king/24feb3e4fc20ff5e",
-        primary: true,
-      },
-      {
         label: "Buy on Amazon",
+        primary: true,
         url: "https://www.amazon.com/dp/1958325392?lv=shuf&linkCode=ml1&ascsubtag=srctok-4e3dea96c3277c1d&btn_type=ss&linkId=4a26737a2499f358266da3438ba036bf&gaOptInStatus=true&tag=kimberlykin0e-20&btn_ref=srctok-4e3dea96c3277c1d&channelId=704&ref_=cm_sw_r_as_gl_api_gl_i_3FFJ4K4SW2313TDEVMRQ&plpRedirect=mhFallback",
       },
     ],
