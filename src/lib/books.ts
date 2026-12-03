@@ -36,7 +36,7 @@ export const books: Book[] = [
       },
       {
         label: "Buy on Amazon",
-        url: "https://www.amazon.com/Said-No-Kid-Kid-Keeping/dp/1958325392",
+        url: "https://www.amazon.com/dp/1958325392?lv=shuf&linkCode=ml1&ascsubtag=srctok-4e3dea96c3277c1d&btn_type=ss&linkId=4a26737a2499f358266da3438ba036bf&gaOptInStatus=true&tag=kimberlykin0e-20&btn_ref=srctok-4e3dea96c3277c1d&channelId=704&ref_=cm_sw_r_as_gl_api_gl_i_3FFJ4K4SW2313TDEVMRQ&plpRedirect=mhFallback",
       },
     ],
   },
