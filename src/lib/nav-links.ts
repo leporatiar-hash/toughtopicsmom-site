@@ -11,6 +11,6 @@ export const navLinks: NavLink[] = [
   { label: "Books", href: "/books" },
   { label: "Share Your Story", href: "/share-your-story" },
   { label: "Online Classes", href: "/online-classes" },
-  { label: "The Blind Spot", href: "https://kimberlykingauthor.substack.com", external: true },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
