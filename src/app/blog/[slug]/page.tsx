@@ -20,7 +20,7 @@ export function generateMetadata({ params }: Props): Metadata {
   if (!post) return {};
   const path = `/blog/${post.slug}`;
   return {
-    title: `${post.title} | Tough Topics Mom`,
+    title: post.seoTitle ? { absolute: post.seoTitle } : `${post.title} | Tough Topics Mom`,
     description: post.description,
     alternates: { canonical: path },
     openGraph: {
