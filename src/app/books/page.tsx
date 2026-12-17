@@ -5,12 +5,15 @@ import TestimonialSection from "@/components/TestimonialSection";
 import { books } from "@/lib/books";
 import { sitePressMentions } from "@/lib/press";
 import Reveal from "@/components/Reveal";
+import JsonLd from "@/components/JsonLd";
+import { booksJsonLd } from "@/lib/structured-data";
 
 export default function BooksPage() {
   const [featuredBook, ...otherBooks] = books;
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+      <JsonLd data={booksJsonLd} />
       <Reveal>
         <h1 className="text-center text-4xl font-bold text-brand-dark sm:text-5xl">
           Books

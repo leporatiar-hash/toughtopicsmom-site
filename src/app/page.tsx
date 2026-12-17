@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
+import { personJsonLd } from "@/lib/structured-data";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import { books } from "@/lib/books";
 import { sitePressMentions } from "@/lib/press";
@@ -12,9 +15,18 @@ const credentials = [
   "Featured on ABC, NBC & FOX",
 ];
 
+export const metadata: Metadata = {
+  title: {
+    absolute:
+      "Tough Topics Mom: Body Safety for Kids, by Author Kimberly King",
+  },
+  alternates: { canonical: "/" },
+};
+
 export default function HomePage() {
   return (
     <div className="bg-cream">
+      <JsonLd data={personJsonLd} />
       {/* Hero */}
       <section className="grid md:grid-cols-[420px_1fr]">
         <div className="relative h-[340px] md:h-auto">
@@ -36,7 +48,7 @@ export default function HomePage() {
             ✦ Meet Kimberly King
           </span>
           <h1 className="mt-2 font-serif text-5xl font-black leading-[1.05] text-charcoal sm:text-6xl">
-            Kimberly
+            Kimberly{" "}
             <span className="block italic text-navy-light">King</span>
           </h1>
           <p className="mt-4 border-l-[3px] border-navy-mid pl-3 text-sm uppercase tracking-widest text-slate">

@@ -4,7 +4,6 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { blogPosts } from "@/data/blog-posts";
 import { formatPostDate } from "@/lib/format-date";
-import { socialLinks } from "@/lib/socials";
 
 export const metadata: Metadata = {
   title: "Blog | Tough Topics Mom",
@@ -25,30 +24,7 @@ export default function BlogIndexPage() {
         </p>
       </Reveal>
 
-      <Reveal className="mt-10">
-        <a
-          href={socialLinks.substack}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group flex flex-col items-center gap-4 rounded-2xl bg-gradient-to-br from-brand to-brand-dark px-6 py-8 text-center text-white shadow-lg sm:flex-row sm:justify-between sm:px-8 sm:text-left"
-        >
-          <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-brand-light">
-              New writing on Substack
-            </p>
-            <h2 className="mt-1 text-2xl font-bold">The Blind Spot</h2>
-            <p className="mt-2 max-w-md text-brand-light">
-              Kimberly&apos;s newsletter on keeping kids safe. Subscribe to get
-              new posts in your inbox.
-            </p>
-          </div>
-          <span className="shrink-0 rounded-lg bg-accent px-6 py-3 font-semibold transition-all duration-200 group-hover:scale-105 group-hover:bg-accent-dark">
-            Read The Blind Spot &rarr;
-          </span>
-        </a>
-      </Reveal>
-
-      <h2 className="mt-14 text-2xl font-bold text-brand-dark">From the archive</h2>
+      <h2 className="mt-12 text-2xl font-bold text-brand-dark">Latest posts</h2>
 
       <ul className="mt-6 grid gap-8 sm:grid-cols-2">
         {blogPosts.map((post, index) => (

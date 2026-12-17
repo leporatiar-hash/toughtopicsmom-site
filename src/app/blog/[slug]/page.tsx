@@ -6,6 +6,7 @@ import CtaBand from "@/components/CtaBand";
 import { blogPosts, getBlogPost } from "@/data/blog-posts";
 import { formatPostDate } from "@/lib/format-date";
 import { SITE_URL } from "@/lib/site";
+import { PERSON_ID } from "@/lib/structured-data";
 
 type Props = { params: { slug: string } };
 
@@ -45,7 +46,13 @@ export default function BlogPostPage({ params }: Props) {
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    author: { "@type": "Person", name: "Kimberly King", url: `${SITE_URL}/about` },
+    author: {
+      "@type": "Person",
+      "@id": PERSON_ID,
+      name: "Kimberly King",
+      url: `${SITE_URL}/about`,
+    },
+    publisher: { "@type": "Person", "@id": PERSON_ID, name: "Kimberly King" },
     mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
     ...(post.heroImage && { image: `${SITE_URL}${post.heroImage.src}` }),
   };
@@ -70,7 +77,7 @@ export default function BlogPostPage({ params }: Props) {
       {post.heroImage && (
         <Image
           src={post.heroImage.src}
-          alt=""
+          alt={post.heroImage.alt ?? post.title}
           width={post.heroImage.width}
           height={post.heroImage.height}
           sizes="(min-width: 768px) 720px, 100vw"
@@ -82,6 +89,30 @@ export default function BlogPostPage({ params }: Props) {
       {/* Body is sanitized at import time (whitelisted tags, no attributes
           besides href/src/alt/size) — see src/data/blog-posts.ts. */}
       <div className="blog-body mt-10" dangerouslySetInnerHTML={{ __html: post.body }} />
+
+      <aside className="mt-14 flex items-center gap-5 rounded-2xl border border-gray-200 bg-cream p-6">
+        <Image
+          src="/images/kimberly-headshot.png"
+          alt="Kimberly King"
+          width={80}
+          height={80}
+          className="h-20 w-20 shrink-0 rounded-full object-cover"
+        />
+        <div>
+          <p className="font-bold text-brand-dark">About Kimberly King</p>
+          <p className="mt-1 text-sm text-slate">
+            Author of the Mom&apos;s Choice Gold Award&ndash;winning <em>I Said No!</em>,
+            a Darkness to Light certified facilitator, and a sexual assault crisis
+            counselor with The Rowan Center.
+          </p>
+          <Link
+            href="/about"
+            className="mt-2 inline-block text-sm font-semibold text-brand-dark hover:text-accent"
+          >
+            More about Kimberly &rarr;
+          </Link>
+        </div>
+      </aside>
 
       <div className="mt-16">
         <CtaBand

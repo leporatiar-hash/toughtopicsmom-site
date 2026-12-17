@@ -3,7 +3,8 @@ import Link from "next/link";
 import ChecklistCard from "@/components/ChecklistCard";
 import LogoStrip from "@/components/LogoStrip";
 import { featuredPress, sitePressMentions } from "@/lib/press";
-import { socialLinks } from "@/lib/socials";
+import JsonLd from "@/components/JsonLd";
+import { personJsonLd } from "@/lib/structured-data";
 import TestimonialSection from "@/components/TestimonialSection";
 import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
@@ -24,22 +25,11 @@ const kimberlyOffers = [
   "Ongoing consultation and support",
 ];
 
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Kimberly King",
-  jobTitle: "Child Body Safety Educator, Author & Speaker",
-  url: "https://toughtopicsmom.com/about",
-  sameAs: [socialLinks.instagram, socialLinks.linkedin, socialLinks.substack],
-};
 
 export default function AboutPage() {
   return (
     <div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-      />
+      <JsonLd data={personJsonLd} />
       <section className="bg-gradient-to-b from-brand-light/40 to-white px-4 py-16 text-center sm:px-6">
         <Reveal>
           <Image

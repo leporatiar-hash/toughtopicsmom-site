@@ -47,7 +47,7 @@ export const books: Book[] = [
     buyLinks: [
       {
         label: "Buy on Amazon",
-        url: "https://www.amazon.com/Said-Hugs-kid-guide-consent/dp/B0DY38D93G",
+        url: "https://www.amazon.com/Said-Hugs-kid-guide-consent/dp/B0DY38D93G?tag=kimberlykin0e-20",
         primary: true,
       },
     ],
@@ -61,7 +61,7 @@ export const books: Book[] = [
     buyLinks: [
       {
         label: "Buy on Amazon",
-        url: "https://www.amazon.com/Body-Safety-Young-Children-Empowering/dp/1636501303",
+        url: "https://www.amazon.com/Body-Safety-Young-Children-Empowering/dp/1636501303?tag=kimberlykin0e-20",
         primary: true,
       },
       {
