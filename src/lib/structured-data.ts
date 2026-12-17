@@ -7,12 +7,11 @@ import { socialLinks } from "@/lib/socials";
 
 export const PERSON_ID = `${SITE_URL}/#kimberly-king`;
 
-// Only real profile URLs belong in sameAs; skip placeholders.
 const profileUrls = [
   socialLinks.instagram,
   socialLinks.linkedin,
   socialLinks.substack,
-].filter((url) => url && url !== "https://www.linkedin.com");
+];
 
 export const personJsonLd = {
   "@context": "https://schema.org",
