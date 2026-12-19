@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Share Your Story | Tough Topics Mom",
   description:
     "Share your online safety story to be considered for Kimberly King's next book with Gryphon House on keeping kids safe online.",
+  alternates: { canonical: "/share-your-story" },
 };
 
 export default function ShareYourStoryPage() {

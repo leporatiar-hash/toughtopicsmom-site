@@ -6,9 +6,9 @@ import { blogPosts } from "@/data/blog-posts";
 import { formatPostDate } from "@/lib/format-date";
 
 export const metadata: Metadata = {
-  title: "Blog | Tough Topics Mom",
+  title: "Body Safety Blog for Parents | Tough Topics Mom",
   description:
-    "Body safety and child sexual abuse prevention articles for parents from Kimberly King, the Tough Topics Mom.",
+    "Real answers to the questions parents worry about: forced hugs, grooming red flags, cousins and sleepovers, daycare safety, and talking to kids about private parts.",
   alternates: { canonical: "/blog" },
 };
 
@@ -17,7 +17,7 @@ export default function BlogIndexPage() {
     <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
       <Reveal>
         <h1 className="text-center text-4xl font-bold text-brand-dark sm:text-5xl">
-          Blog
+          The Tough Topics Mom Blog
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-center text-gray-600">
           Practical body safety and prevention guidance for parents.

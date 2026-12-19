@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
+import FaqSection from "@/components/FaqSection";
+import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
 import OnlineClassCard from "@/components/OnlineClassCard";
 import { classes } from "@/data/classes";
+import { classesFaqs } from "@/lib/faqs";
+import { coursesJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
-  title: "Online Classes | Tough Topics Mom",
+  title: "Online Body Safety Classes for Parents & Kids | Tough Topics Mom",
   description:
-    "Self-paced body safety classes for parents and kids from Kimberly King, Tough Topics Mom. Free parenting class, Body Boss Bootcamp for kids, and Raising Safe Siblings.",
+    "Not sure what to say about private parts, playing doctor, or cousins? Start with Kimberly King's free body safety class for parents, then classes for kids.",
+  alternates: { canonical: "/online-classes" },
 };
 
 export default function OnlineClassesPage() {
@@ -14,9 +19,10 @@ export default function OnlineClassesPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
+      <JsonLd data={coursesJsonLd} />
       <Reveal>
         <h1 className="text-center text-4xl font-bold text-brand-dark sm:text-5xl">
-          Online Classes
+          Online Body Safety Classes
         </h1>
         <p className="mt-4 text-center text-gray-600">
           Self-paced body safety education for parents, kids, and families.
@@ -27,10 +33,18 @@ export default function OnlineClassesPage() {
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {publishedClasses.map((classItem, index) => (
           <Reveal key={classItem.slug} delay={index * 0.1}>
-            <OnlineClassCard classItem={classItem} />
+            <div id={classItem.slug} className="h-full">
+              <OnlineClassCard classItem={classItem} />
+            </div>
           </Reveal>
         ))}
       </div>
+
+      {classesFaqs.length > 0 && (
+        <Reveal className="mx-auto mt-20 max-w-3xl">
+          <FaqSection faqs={classesFaqs} />
+        </Reveal>
+      )}
     </div>
   );
 }

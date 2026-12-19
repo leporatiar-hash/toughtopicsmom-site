@@ -8,25 +8,12 @@ export default function BookCard({ book }: { book: Book }) {
   const primaryLink = buyLinks.find((link) => link.primary) ?? buyLinks[0];
   const secondaryLinks = buyLinks.filter((link) => link !== primaryLink);
 
-  const bookJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Book",
-    name: book.title,
-    author: { "@type": "Person", name: "Kimberly King" },
-    description: book.description,
-    ...(primaryLink?.url ? { url: primaryLink.url } : {}),
-  };
-
   return (
     <article
       className={`flex flex-col gap-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg sm:flex-row ${
         book.featured ? "sm:p-10" : ""
       }`}
     >
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(bookJsonLd) }}
-      />
       <div className="relative mx-auto shrink-0 sm:mx-0">
         <div
           className={`relative aspect-[2/3] overflow-hidden rounded-lg bg-brand-light/40 ${

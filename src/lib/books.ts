@@ -13,6 +13,9 @@ export type Book = {
   badge?: string;
   bulkOrderNote?: string;
   featured?: boolean;
+  /** ISBN-13 for schema.org. Leave "" until confirmed from the copyright page. */
+  isbn?: string;
+  publisher?: string;
   buyLinks: BuyLink[];
 };
 
@@ -28,6 +31,10 @@ export const books: Book[] = [
     bulkOrderNote:
       "Bulk discounts available for educators, therapists, and advocates — reach out via Contact.",
     featured: true,
+    // TODO: confirm against the copyright page, then fill in. Candidate
+    // derived from the Amazon listing: 9781958325391.
+    isbn: "",
+    publisher: "Marble Press",
     buyLinks: [
       {
         label: "Buy on Amazon",
@@ -44,6 +51,8 @@ export const books: Book[] = [
     coverImage: "/images/books/book-i-said-no-to-hugs-cover.png",
     ageRange: "Ages 3–8",
     badge: "Bestseller",
+    // TODO: add the print ISBN-13 (the Amazon ID B0DY38D93G is not an ISBN).
+    isbn: "",
     buyLinks: [
       {
         label: "Buy on Amazon",
@@ -58,6 +67,11 @@ export const books: Book[] = [
     description:
       "The only book of its kind built to empower parents and teachers to protect children at home and at school — think \"What to Expect When You're Expecting\" for body safety education. An authentic, easy-to-read, and immediately implementable resource for anyone working to reduce the risk of child sexual abuse.",
     coverImage: "/images/books/book-body-safety-cover.jpg",
+    // TODO: confirm against the copyright page, then fill in. Candidate
+    // derived from the Amazon listing: 9781636501307.
+    isbn: "",
+    // TODO: add the publisher name.
+    publisher: "",
     buyLinks: [
       {
         label: "Buy on Amazon",

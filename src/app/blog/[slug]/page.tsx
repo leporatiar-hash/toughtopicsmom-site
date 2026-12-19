@@ -3,10 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CtaBand from "@/components/CtaBand";
+import EmailSignup from "@/components/EmailSignup";
+import FaqSection from "@/components/FaqSection";
+import { blogAnswers } from "@/data/blog-answers";
 import { blogPosts, getBlogPost } from "@/data/blog-posts";
 import { formatPostDate } from "@/lib/format-date";
+import { SHOW_EMAIL_SIGNUP } from "@/lib/launch";
 import { SITE_URL } from "@/lib/site";
-import { PERSON_ID } from "@/lib/structured-data";
+import { ORG_ID, PERSON_ID } from "@/lib/structured-data";
 
 type Props = { params: { slug: string } };
 
@@ -16,19 +20,29 @@ export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
 }
 
+// Many migrated Wix descriptions are the first ~500 characters of the post
+// body. Fall back to the Quick Answer, clipped to what Google shows.
+function metaDescription(slug: string, description: string) {
+  if (description.length <= 165) return description;
+  const source = blogAnswers[slug]?.quickAnswer ?? description;
+  if (source.length <= 160) return source;
+  return `${source.slice(0, 155).replace(/\s+\S*$/, "")}…`;
+}
+
 export function generateMetadata({ params }: Props): Metadata {
   const post = getBlogPost(params.slug);
   if (!post) return {};
   const path = `/blog/${post.slug}`;
+  const description = metaDescription(post.slug, post.description);
   return {
     title: post.seoTitle ? { absolute: post.seoTitle } : `${post.title} | Tough Topics Mom`,
-    description: post.description,
+    description,
     alternates: { canonical: path },
     openGraph: {
       type: "article",
       url: path,
       title: post.title,
-      description: post.description,
+      description,
       publishedTime: post.date,
       authors: ["Kimberly King"],
       ...(post.heroImage && { images: [post.heroImage.src] }),
@@ -39,20 +53,27 @@ export function generateMetadata({ params }: Props): Metadata {
 export default function BlogPostPage({ params }: Props) {
   const post = getBlogPost(params.slug);
   if (!post) notFound();
+  const answers = blogAnswers[post.slug];
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
-    description: post.description,
+    description: answers?.quickAnswer ?? post.description,
     datePublished: post.date,
+    inLanguage: "en-US",
     author: {
       "@type": "Person",
       "@id": PERSON_ID,
       name: "Kimberly King",
       url: `${SITE_URL}/about`,
     },
-    publisher: { "@type": "Person", "@id": PERSON_ID, name: "Kimberly King" },
+    publisher: {
+      "@type": "Organization",
+      "@id": ORG_ID,
+      name: "Tough Topics Mom",
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/logo-mark.png` },
+    },
     mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
     ...(post.heroImage && { image: `${SITE_URL}${post.heroImage.src}` }),
   };
@@ -74,6 +95,18 @@ export default function BlogPostPage({ params }: Props) {
         <time dateTime={post.date}>{formatPostDate(post.date)}</time>
       </p>
 
+      {answers?.quickAnswer && (
+        <aside
+          aria-label="Quick answer"
+          className="mt-6 rounded-sm border-l-[3px] border-navy-mid bg-navy-pale/60 px-5 py-4"
+        >
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-mid">
+            Quick Answer
+          </p>
+          <p className="mt-2 leading-relaxed text-charcoal">{answers.quickAnswer}</p>
+        </aside>
+      )}
+
       {post.heroImage && (
         <Image
           src={post.heroImage.src}
@@ -89,6 +122,15 @@ export default function BlogPostPage({ params }: Props) {
       {/* Body is sanitized at import time (whitelisted tags, no attributes
           besides href/src/alt/size) — see src/data/blog-posts.ts. */}
       <div className="blog-body mt-10" dangerouslySetInnerHTML={{ __html: post.body }} />
+
+      {answers?.faqs && answers.faqs.length > 0 && (
+        <FaqSection
+          faqs={answers.faqs}
+          eyebrow="Quick Questions"
+          heading="Parents Also Ask"
+          className="mt-14"
+        />
+      )}
 
       <aside className="mt-14 flex items-center gap-5 rounded-2xl border border-gray-200 bg-cream p-6">
         <Image
@@ -113,6 +155,10 @@ export default function BlogPostPage({ params }: Props) {
           </Link>
         </div>
       </aside>
+
+      {SHOW_EMAIL_SIGNUP && (
+        <EmailSignup source={`blog:${post.slug}`} className="mt-16" />
+      )}
 
       <div className="mt-16">
         <CtaBand

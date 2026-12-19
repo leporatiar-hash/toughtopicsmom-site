@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Card from "@/components/Card";
 import ContactForm from "@/components/ContactForm";
@@ -39,6 +40,13 @@ const bookingOptionVisuals: {
     position: "top",
   },
 ];
+
+export const metadata: Metadata = {
+  title: "Book Kimberly King: Child Abuse Prevention Speaker & Trainer",
+  description:
+    "Keynotes, staff trainings, and panels on body safety, grooming red flags, child-on-child abuse, and daycare policies for schools, conferences, and parents.",
+  alternates: { canonical: "/speaking" },
+};
 
 export default function SpeakingPage() {
   return (

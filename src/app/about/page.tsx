@@ -1,10 +1,11 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import ChecklistCard from "@/components/ChecklistCard";
 import LogoStrip from "@/components/LogoStrip";
 import { featuredPress, sitePressMentions } from "@/lib/press";
 import JsonLd from "@/components/JsonLd";
-import { personJsonLd } from "@/lib/structured-data";
+import { aboutPageJsonLd } from "@/lib/structured-data";
 import TestimonialSection from "@/components/TestimonialSection";
 import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
@@ -24,12 +25,17 @@ const kimberlyOffers = [
   "Customized training programs",
   "Ongoing consultation and support",
 ];
-
+export const metadata: Metadata = {
+  title: "About Kimberly King, the Tough Topics Mom | Body Safety Educator",
+  description:
+    "Mom, survivor, kindergarten teacher, and author of the award-winning I Said No! Kimberly King helps families prevent child sexual abuse, one conversation at a time.",
+  alternates: { canonical: "/about" },
+};
 
 export default function AboutPage() {
   return (
     <div>
-      <JsonLd data={personJsonLd} />
+      <JsonLd data={aboutPageJsonLd} />
       <section className="bg-gradient-to-b from-brand-light/40 to-white px-4 py-16 text-center sm:px-6">
         <Reveal>
           <Image

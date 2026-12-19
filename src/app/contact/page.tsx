@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 import Reveal from "@/components/Reveal";
+
+export const metadata: Metadata = {
+  title: "Contact Kimberly King | Tough Topics Mom",
+  description:
+    "Questions about body safety, bulk book orders, trainings, or partnerships? Send Kimberly King a message and she'll get back to you personally.",
+  alternates: { canonical: "/contact" },
+};
 
 export default function ContactPage() {
   return (

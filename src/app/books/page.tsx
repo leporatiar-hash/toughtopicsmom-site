@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import BookCard from "@/components/BookCard";
 import LogoStrip from "@/components/LogoStrip";
@@ -7,6 +8,18 @@ import { sitePressMentions } from "@/lib/press";
 import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
 import { booksJsonLd } from "@/lib/structured-data";
+import FaqSection from "@/components/FaqSection";
+import { booksFaqs } from "@/lib/faqs";
+
+export const metadata: Metadata = {
+  title: {
+    absolute:
+      "Body Safety Books for Kids: I Said No! & I Said No to Hugs!",
+  },
+  description:
+    "Award-winning picture books that teach kids consent, private parts rules, and secrets vs. surprises without scaring them, plus a guide for parents and teachers.",
+  alternates: { canonical: "/books" },
+};
 
 export default function BooksPage() {
   const [featuredBook, ...otherBooks] = books;
@@ -16,12 +29,14 @@ export default function BooksPage() {
       <JsonLd data={booksJsonLd} />
       <Reveal>
         <h1 className="text-center text-4xl font-bold text-brand-dark sm:text-5xl">
-          Books
+          Body Safety Books for Kids &amp; Grown-Ups
         </h1>
       </Reveal>
 
       <Reveal className="mt-12">
-        <BookCard book={featuredBook} />
+        <div id={featuredBook.slug}>
+          <BookCard book={featuredBook} />
+        </div>
       </Reveal>
 
       <Reveal className="mt-16">
@@ -31,10 +46,18 @@ export default function BooksPage() {
       <div className="mt-16 flex flex-col gap-8">
         {otherBooks.map((book, index) => (
           <Reveal key={book.slug} delay={index * 0.1}>
-            <BookCard book={book} />
+            <div id={book.slug}>
+              <BookCard book={book} />
+            </div>
           </Reveal>
         ))}
       </div>
+
+      {booksFaqs.length > 0 && (
+        <Reveal className="mt-16">
+          <FaqSection faqs={booksFaqs} heading="Questions About the Books" />
+        </Reveal>
+      )}
 
       <Reveal className="mt-16 rounded-2xl bg-gradient-to-br from-brand to-brand-dark px-6 py-12 text-center text-white shadow-lg">
         <h2 className="text-2xl font-bold">Want to share your story?</h2>

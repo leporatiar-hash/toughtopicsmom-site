@@ -5,6 +5,14 @@
 :root {
   --background: #ffffff;
   --foreground: #1f2937;
+  /* Height of the sticky <Header> (py-3 + 32px logo = 56px) plus breathing
+     room. Anything the browser scrolls to (anchor links like /books#i-said-no,
+     route changes, focus jumps) lands below the header, not under it. */
+  --header-offset: 4.5rem;
+}
+
+html {
+  scroll-padding-top: var(--header-offset);
 }
 
 body {

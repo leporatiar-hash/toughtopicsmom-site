@@ -1,3 +1,5 @@
+import { SHOW_MEDIA_PAGE } from "@/lib/launch";
+
 export type NavLink = {
   label: string;
   href: string;
@@ -14,3 +16,8 @@ export const navLinks: NavLink[] = [
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
+
+// Extra links shown only in the footer (the header row is full at lg widths).
+export const footerLinks: NavLink[] = SHOW_MEDIA_PAGE
+  ? [{ label: "Media & Press Kit", href: "/media" }]
+  : [];

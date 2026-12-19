@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import JsonLd from "@/components/JsonLd";
+import EmailSignup from "@/components/EmailSignup";
+import FaqSection from "@/components/FaqSection";
 import Reveal from "@/components/Reveal";
-import { personJsonLd } from "@/lib/structured-data";
+import { homeFaqs } from "@/lib/faqs";
+import { SHOW_EMAIL_SIGNUP, SHOW_MEDIA_PAGE } from "@/lib/launch";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import { books } from "@/lib/books";
 import { sitePressMentions } from "@/lib/press";
@@ -20,13 +22,14 @@ export const metadata: Metadata = {
     absolute:
       "Tough Topics Mom: Body Safety for Kids, by Author Kimberly King",
   },
+  description:
+    "Do kids have to hug Grandma? How do I explain private parts to a toddler? Simple, not-scary body safety scripts for parents from educator Kimberly King.",
   alternates: { canonical: "/" },
 };
 
 export default function HomePage() {
   return (
     <div className="bg-cream">
-      <JsonLd data={personJsonLd} />
       {/* Hero */}
       <section className="grid md:grid-cols-[420px_1fr]">
         <div className="relative h-[340px] md:h-auto">
@@ -169,6 +172,15 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Lead magnet signup */}
+      {SHOW_EMAIL_SIGNUP && (
+        <section className="bg-cream px-6 py-16 sm:px-10">
+          <Reveal className="mx-auto max-w-5xl">
+            <EmailSignup source="homepage" />
+          </Reveal>
+        </section>
+      )}
+
       {/* Media logos */}
       <section className="bg-white px-6 py-16 sm:px-10">
         <div className="mx-auto max-w-6xl text-center">
@@ -220,6 +232,15 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Parent FAQ */}
+      {homeFaqs.length > 0 && (
+        <section className="bg-navy-pale px-6 py-16 sm:px-10">
+          <Reveal className="mx-auto max-w-3xl">
+            <FaqSection faqs={homeFaqs} />
+          </Reveal>
+        </section>
+      )}
+
       {/* CTA band */}
       <section className="bg-navy px-6 py-12 sm:px-10">
         <Reveal className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
@@ -245,6 +266,14 @@ export default function HomePage() {
             >
               Book a Speaking Event
             </Link>
+            {SHOW_MEDIA_PAGE && (
+              <Link
+                href="/media"
+                className="rounded-full border-2 border-white/40 px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:border-white"
+              >
+                Press Kit
+              </Link>
+            )}
           </div>
         </Reveal>
       </section>

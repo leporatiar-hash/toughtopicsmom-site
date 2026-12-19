@@ -1,6 +1,10 @@
 // Blog posts migrated from the old Wix site (kimberlykingauthor.com/post/...).
 // Generated once from the live Wix pages on 2026-12-02; edit freely by hand.
 // Old URLs are 301'd here by the redirects in next.config.mjs.
+//
+// Adding a post? Also add its "Quick Answer" (and optional FAQs) to
+// src/data/blog-answers.ts under the same slug; the post template shows it
+// under the <h1> for Google snippets and AI citations.
 
 export type BlogPost = {
   slug: string;
