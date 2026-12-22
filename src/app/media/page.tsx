@@ -27,8 +27,11 @@ export const metadata: Metadata = {
 
 const quickFacts = [
   "Author of I Said No!, a Mom's Choice Gold Award winner",
-  "Darkness to Light (D2L.org) Certified Facilitator",
+  "Darkness to Light (D2L.org) Certified Stewards of Children Facilitator",
   "Sexual Assault Crisis Counselor, The Rowan Center",
+  "Bark Technology Content Matter Expert",
+  "Saprea Community Educator",
+  "Prevent Together Alliance Member",
   "Kindergarten teacher, mom of three, survivor",
   "Bark Technologies interview on COCSA: 1M+ views",
 ];

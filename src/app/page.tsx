@@ -12,8 +12,11 @@ import { sitePressMentions } from "@/lib/press";
 
 const credentials = [
   "Author of I Said No! — Mom's Choice Gold Award",
-  "Darkness to Light (D2L.org) Certified Facilitator",
+  "Darkness to Light (D2L.org) Certified Stewards of Children Facilitator",
   "Sexual Assault Crisis Counselor, The Rowan Center",
+  "Bark Technology Content Matter Expert",
+  "Saprea Community Educator",
+  "Prevent Together Alliance Member",
   "Featured on ABC, NBC & FOX",
 ];
 
@@ -78,7 +81,7 @@ export default function HomePage() {
 
       {/* Credential strip */}
       <div className="bg-navy px-6 py-5 sm:px-10">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-2">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-2 text-center">
           <span className="text-xs font-semibold uppercase tracking-widest text-white/60">
             Credentials
           </span>

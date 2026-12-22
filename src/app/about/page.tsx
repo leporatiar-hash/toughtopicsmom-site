@@ -84,8 +84,10 @@ export default function AboutPage() {
             </p>
             <p>
               Kimberly is a mom, a survivor, a Sexual Abuse Prevention
-              Facilitator with Darkness to Light (D2L.org), and a Sexual
-              Assault Crisis Counselor with The Rowan Center. As a
+              and Stewards of Children Facilitator with Darkness to Light (D2L.org), and a Sexual
+              Assault Crisis Counselor with The Rowan Center. She is also a
+              Bark Technology Content Matter Expert, a Saprea community
+              educator, and a Prevent Together Alliance Member. As a
               best-selling author, educator, and trusted prevention
               consultant, she partners with parents, schools, mental
               health professionals, and youth-serving organizations to
