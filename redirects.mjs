@@ -37,7 +37,7 @@ const MIGRATED_POST_SLUGS = [
 const PAGE_MAP = [
   ["/about-the-author", "/about"],
   ["/contact", "/contact"],
-  ["/media", "/about"], // "Media" (press) — press logos live on About
+  ["/media", "/media"], // "Media" (press)
   ["/shop", "/books"],
   ["/sexual-abuse-prevention-books-for-kids", "/books"], // "I Said No! Book"
   ["/childrens-book-coping-with-divorce", "/books"], // "When Your Parents Divorce"
