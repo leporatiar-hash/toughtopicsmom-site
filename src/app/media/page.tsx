@@ -7,6 +7,7 @@ import CopyButton from "@/components/CopyButton";
 import Reveal from "@/components/Reveal";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import {
+  BARK_REEL_URL,
   INTERVIEW_REQUEST_MAILTO,
   PRESS_EMAIL,
   bios,
@@ -34,6 +35,7 @@ const quickFacts = [
   "MS in Education, Wheelock College",
   "Kindergarten teacher, mom of three, survivor",
   "Serves parents of kids 2-13",
+  "Instagram reel with Bark Technologies on COCSA: 1M+ views",
 ];
 
 function AssetGrid({ assets, fit }: { assets: PressAsset[]; fit: "cover" | "contain" }) {
@@ -182,6 +184,16 @@ export default function MediaPage() {
             title="Kimberly King on the Bark podcast: 9 Red Flags Every Parent Needs to Know About Grooming"
             className="mx-auto mt-10 max-w-3xl"
           />
+          <p className="mt-6 text-center text-sm text-slate">
+            <a
+              href={BARK_REEL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-navy underline underline-offset-4 hover:text-navy-mid"
+            >
+              Watch the Instagram reel on COCSA (1M+ views)
+            </a>
+          </p>
           <div className="mt-12 grid gap-10 lg:grid-cols-3">
             {interviewGroups.map((group) => (
               <div key={group.heading}>

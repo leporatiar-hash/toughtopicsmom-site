@@ -5,6 +5,7 @@ import ContactForm from "@/components/ContactForm";
 import LogoStrip from "@/components/LogoStrip";
 import Reveal from "@/components/Reveal";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
+import { BARK_REEL_URL } from "@/lib/media-kit";
 import { speakingPressMentions, spokenAtMentions } from "@/lib/press";
 import { bookingOptions } from "@/lib/speaking-booking-options";
 import { speakingTopics } from "@/lib/speaking-topics";
@@ -195,13 +196,24 @@ export default function SpeakingPage() {
             Watch Kimberly In Action
           </h2>
           <p className="mt-2 text-center text-sm text-gray-500">
-            The Bark Technologies Podcast — COCSA (1M+ views)
+            The Bark Technologies Podcast: 9 Red Flags Every Parent Needs to
+            Know About Grooming
           </p>
           <YouTubeEmbed
             videoId="hqB6RrR5HaI"
-            title="Kimberly King on the Bark Technologies Podcast — COCSA (1M+ views)"
+            title="Kimberly King on the Bark Technologies Podcast: 9 Red Flags Every Parent Needs to Know About Grooming"
             className="mx-auto mt-10 max-w-3xl"
           />
+          <p className="mt-6 text-center text-sm text-gray-500">
+            <a
+              href={BARK_REEL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-brand-dark underline hover:text-accent"
+            >
+              Watch the Instagram reel on COCSA (1M+ views)
+            </a>
+          </p>
         </Reveal>
       </section>
 

@@ -6,6 +6,7 @@ import FaqSection from "@/components/FaqSection";
 import Reveal from "@/components/Reveal";
 import { homeFaqs } from "@/lib/faqs";
 import { SHOW_EMAIL_SIGNUP, SHOW_MEDIA_PAGE } from "@/lib/launch";
+import { BARK_REEL_URL } from "@/lib/media-kit";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import { books } from "@/lib/books";
 import { sitePressMentions } from "@/lib/press";
@@ -224,13 +225,20 @@ export default function HomePage() {
               Featured Interview
             </h2>
             <p className="mt-4 text-white/70">
-              Kimberly&rsquo;s Bark Technologies Podcast episode on COCSA
-              (child-on-child sexual abuse) has reached over{" "}
-              <span className="font-semibold text-white">1 million views</span>.
+              Kimberly&rsquo;s Instagram reel with the Bark Technologies
+              Podcast on COCSA (child-on-child sexual abuse) has reached over{" "}
+              <a
+                href={BARK_REEL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-white underline underline-offset-4"
+              >
+                1 million views
+              </a>. Watch the full podcast episode here.
             </p>
             <YouTubeEmbed
               videoId="hqB6RrR5HaI"
-              title="Kimberly King on the Bark Technologies Podcast — COCSA (1M+ views)"
+              title="Kimberly King on the Bark Technologies Podcast: 9 Red Flags Every Parent Needs to Know About Grooming"
               className="mt-8"
             />
           </Reveal>

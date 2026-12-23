@@ -70,7 +70,7 @@ const person = {
   subjectOf: [
     {
       "@type": "VideoObject",
-      name: "Kimberly King on the Bark Technologies Podcast: child-on-child sexual abuse (1M+ views)",
+      name: "Kimberly King on the Bark Technologies Podcast: 9 Red Flags Every Parent Needs to Know About Grooming",
       url: BARK_INTERVIEW_URL,
       embedUrl: "https://www.youtube.com/embed/hqB6RrR5HaI",
       thumbnailUrl: "https://i.ytimg.com/vi/hqB6RrR5HaI/hqdefault.jpg",

@@ -212,4 +212,9 @@ export const mediaTopics = [
   },
 ];
 
+// Instagram reel posted jointly by @barktechnologies and @toughtopicsmom on
+// 2026-03-10. The 1M+ views belong to this reel, not the YouTube episode
+// (Kimberly, 2026-12-23: 1.1 million).
+export const BARK_REEL_URL = "https://www.instagram.com/reel/DVtt14hCbeF/";
+
 export const BARK_INTERVIEW_URL = "https://www.youtube.com/watch?v=hqB6RrR5HaI";
