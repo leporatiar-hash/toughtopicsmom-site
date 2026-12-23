@@ -148,7 +148,12 @@ export const headshots: PressAsset[] = [
     zoom: { scale: 1.4, origin: "48% 28%" },
     note: "Web resolution: request print file",
   },
-  { label: "Headshot, white shirt", src: "/images/kimberly-headshot-alt.jpg", dimensions: "2000 × 2919", cropY: "25%" },
+  {
+    label: "Keynote",
+    src: "/images/kimberly-keynote.jpg",
+    dimensions: "490 × 368",
+    note: "Web resolution: request print file",
+  },
   {
     label: "On stage",
     src: "/images/kimberly-red-shirt-stage.jpg",
