@@ -46,14 +46,20 @@ function AssetGrid({ assets, fit }: { assets: PressAsset[]; fit: "cover" | "cont
           key={asset.src}
           className="flex flex-col overflow-hidden rounded-sm border border-mist bg-white shadow-sm"
         >
-          <div className="relative aspect-[4/3] bg-cream">
+          <div className="relative aspect-[4/3] overflow-hidden bg-cream">
             <Image
               src={asset.src}
               alt={`Kimberly King press image: ${asset.label}`}
               fill
               sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
               className={fit === "cover" ? "object-cover object-top" : "object-contain p-4"}
-              style={asset.cropY ? { objectPosition: `50% ${asset.cropY}` } : undefined}
+              style={{
+                ...(asset.cropY && { objectPosition: `50% ${asset.cropY}` }),
+                ...(asset.zoom && {
+                  transform: `scale(${asset.zoom.scale})`,
+                  transformOrigin: asset.zoom.origin,
+                }),
+              }}
             />
           </div>
           <div className="flex flex-1 items-center justify-between gap-3 p-4">
