@@ -158,6 +158,7 @@ export const headshots: PressAsset[] = [
     label: "On stage",
     src: "/images/kimberly-red-shirt-stage.jpg",
     dimensions: "618 × 802",
+    zoom: { scale: 1.25, origin: "20% 90%" },
     note: "Web resolution: request print file",
   },
   { label: "With Body Safety for Young Children", src: "/images/kimberly-beach-book.jpg", dimensions: "1675 × 2152" },
