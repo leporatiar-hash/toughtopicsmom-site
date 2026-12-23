@@ -131,6 +131,8 @@ export type PressAsset = {
   src: string;
   dimensions: string;
   note?: string;
+  // Vertical crop of the thumbnail (0% = top of photo). The download is uncropped.
+  cropY?: string;
 };
 
 // Served straight from /public. Swap in print-resolution files (300 dpi,
@@ -140,9 +142,10 @@ export const headshots: PressAsset[] = [
     label: "Headshot, outdoors",
     src: "/images/kimberly-headshot.png",
     dimensions: "526 × 784",
+    cropY: "38%",
     note: "Web resolution: request print file",
   },
-  { label: "Headshot, white shirt", src: "/images/kimberly-headshot-alt.jpg", dimensions: "2000 × 2919" },
+  { label: "Headshot, white shirt", src: "/images/kimberly-headshot-alt.jpg", dimensions: "2000 × 2919", cropY: "25%" },
   {
     label: "On stage",
     src: "/images/kimberly-red-shirt-stage.jpg",

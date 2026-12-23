@@ -53,6 +53,7 @@ function AssetGrid({ assets, fit }: { assets: PressAsset[]; fit: "cover" | "cont
               fill
               sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
               className={fit === "cover" ? "object-cover object-top" : "object-contain p-4"}
+              style={asset.cropY ? { objectPosition: `50% ${asset.cropY}` } : undefined}
             />
           </div>
           <div className="flex flex-1 items-center justify-between gap-3 p-4">
