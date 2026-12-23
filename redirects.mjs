@@ -1,6 +1,8 @@
-// 301/308 redirects from the old Wix site (kimberlykingauthor.com) to this
-// site. These only fire when a request arrives on the OLD hostname, so they
-// do nothing on toughtopicsmom.com itself.
+// MOVED_PAGES (below) are old addresses on toughtopicsmom.com itself.
+//
+// The rest are 301/308 redirects from the old Wix site
+// (kimberlykingauthor.com) to this site. Those only fire when a request
+// arrives on the OLD hostname, so they do nothing on toughtopicsmom.com itself.
 //
 // Old URLs were pulled from kimberlykingauthor.com/sitemap.xml on 2026-12-02.
 // Order matters: Next.js uses the first match, so the catch-all is last.
@@ -56,7 +58,20 @@ const PAGE_MAP = [
   ["/blog/:path*", "/blog"], // Wix category + hashtag archives
 ];
 
-export const wixRedirects = [
+// Old toughtopicsmom.com pages that were "not found". No host check, and listed
+// first, so they work in one hop on either domain.
+const MOVED_PAGES = [
+  ["/i-said-no-book", "/books"],
+  ["/book-for-adults", "/books"],
+  ["/i-said-no-parenting-class", "/online-classes"],
+];
+
+export const siteRedirects = [
+  ...MOVED_PAGES.map(([source, path]) => ({
+    source,
+    destination: `${NEW_SITE}${path}`,
+    statusCode: 301,
+  })),
   {
     source: `/post/:slug(${MIGRATED_POST_SLUGS.join("|")})`,
     has: oldSite,

@@ -87,7 +87,9 @@ export default function AboutPage() {
               and Stewards of Children Facilitator with Darkness to Light (D2L.org), and a Sexual
               Assault Crisis Counselor with The Rowan Center. She is also a
               Bark Technology Content Matter Expert, a Saprea community
-              educator, and a Prevent Together Alliance Member. As a
+              educator, and a Prevent Together Alliance Member. She has an
+              MS in education from Wheelock College and teaches
+              kindergarten. As a
               best-selling author, educator, and trusted prevention
               consultant, she partners with parents, schools, mental
               health professionals, and youth-serving organizations to

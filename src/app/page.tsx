@@ -12,6 +12,8 @@ import { sitePressMentions } from "@/lib/press";
 
 const credentials = [
   "Author of I Said No! — Mom's Choice Gold Award",
+  "MS in Education, Wheelock College",
+  "Kindergarten Teacher",
   "Darkness to Light (D2L.org) Certified Stewards of Children Facilitator",
   "Sexual Assault Crisis Counselor, The Rowan Center",
   "Bark Technology Content Matter Expert",

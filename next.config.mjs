@@ -1,4 +1,4 @@
-import { wixRedirects } from "./redirects.mjs";
+import { siteRedirects } from "./redirects.mjs";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -11,7 +11,7 @@ const nextConfig = {
     ],
   },
   async redirects() {
-    return wixRedirects;
+    return siteRedirects;
   },
 };
 
