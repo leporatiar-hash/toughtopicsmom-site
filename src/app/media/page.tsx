@@ -4,19 +4,18 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SHOW_MEDIA_PAGE } from "@/lib/launch";
 import CopyButton from "@/components/CopyButton";
-import LogoStrip from "@/components/LogoStrip";
 import Reveal from "@/components/Reveal";
+import YouTubeEmbed from "@/components/YouTubeEmbed";
 import {
-  BARK_INTERVIEW_URL,
   INTERVIEW_REQUEST_MAILTO,
   PRESS_EMAIL,
   bios,
   bookCovers,
   headshots,
+  interviewGroups,
   mediaTopics,
   type PressAsset,
 } from "@/lib/media-kit";
-import { speakingPressMentions } from "@/lib/press";
 
 export const metadata: Metadata = {
   title: "Media & Press Kit: Kimberly King, Child Body Safety Expert",
@@ -32,8 +31,9 @@ const quickFacts = [
   "Bark Technology Content Matter Expert",
   "Saprea Community Educator",
   "Prevent Together Alliance Member",
+  "MS in Education, Wheelock College",
   "Kindergarten teacher, mom of three, survivor",
-  "Bark Technologies interview on COCSA: 1M+ views",
+  "Serves parents of kids 2-13",
 ];
 
 function AssetGrid({ assets, fit }: { assets: PressAsset[]; fit: "cover" | "contain" }) {
@@ -154,16 +154,7 @@ export default function MediaPage() {
             ))}
           </div>
           <p className="mt-8 text-sm text-slate">
-            See her{" "}
-            <a
-              href={BARK_INTERVIEW_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-navy underline underline-offset-4 hover:text-navy-mid"
-            >
-              Bark Technologies interview (1M+ views)
-            </a>{" "}
-            and{" "}
+            See also{" "}
             <Link
               href="/speaking"
               className="font-semibold text-navy underline underline-offset-4 hover:text-navy-mid"
@@ -172,6 +163,49 @@ export default function MediaPage() {
             </Link>
             .
           </p>
+        </div>
+      </section>
+
+      {/* Interviews */}
+      <section id="interviews" className="bg-white px-6 py-16 sm:px-10">
+        <div className="mx-auto max-w-6xl">
+          <Reveal>
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-navy-mid">
+              Watch, Listen &amp; Read
+            </p>
+            <h2 className="mt-2 font-serif text-3xl font-bold text-charcoal sm:text-4xl">
+              Past Interviews &amp; Features
+            </h2>
+          </Reveal>
+          <YouTubeEmbed
+            videoId="hqB6RrR5HaI"
+            title="Kimberly King on the Bark podcast: 9 Red Flags Every Parent Needs to Know About Grooming"
+            className="mx-auto mt-10 max-w-3xl"
+          />
+          <div className="mt-12 grid gap-10 lg:grid-cols-3">
+            {interviewGroups.map((group) => (
+              <div key={group.heading}>
+                <h3 className="font-serif text-xl text-charcoal">{group.heading}</h3>
+                <ul className="mt-4 divide-y divide-mist border-t border-mist">
+                  {group.items.map((item) => (
+                    <li key={item.url} className="py-4">
+                      <p className="text-xs font-medium uppercase tracking-wide text-slate">
+                        {item.outlet} · {item.year}
+                      </p>
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1 block font-semibold text-navy underline underline-offset-4 hover:text-navy-mid"
+                      >
+                        {item.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -226,13 +260,6 @@ export default function MediaPage() {
           <h3 className="mt-12 font-serif text-xl text-charcoal">Book Covers</h3>
           <AssetGrid assets={bookCovers} fit="contain" />
         </div>
-      </section>
-
-      {/* As seen on */}
-      <section className="bg-white px-6 py-14 sm:px-10">
-        <Reveal className="mx-auto max-w-6xl">
-          <LogoStrip heading="As Seen On" mentions={speakingPressMentions} />
-        </Reveal>
       </section>
 
       {/* Press contact */}

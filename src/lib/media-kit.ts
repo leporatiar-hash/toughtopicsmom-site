@@ -1,8 +1,6 @@
-// Content for the /media press kit page. Bios are DRAFTS assembled from
-// existing site copy — have Kimberly approve before pitching with them.
+// Content for the /media press kit page.
 
-// TODO: create this inbox (or forward it to Kimberly) before launch.
-export const PRESS_EMAIL = "press@toughtopicsmom.com";
+export const PRESS_EMAIL = "kimberly@toughtopicsmom.com";
 
 export const INTERVIEW_REQUEST_MAILTO = `mailto:${PRESS_EMAIL}?subject=${encodeURIComponent(
   "Interview request: Kimberly King",
@@ -10,8 +8,123 @@ export const INTERVIEW_REQUEST_MAILTO = `mailto:${PRESS_EMAIL}?subject=${encodeU
   "Outlet / show:\nTopic or angle:\nFormat (live, taped, print, podcast):\nDeadline:\nBest phone number:\n",
 )}`;
 
-// Empty until Kimberly approves them; drafts live in /drafts (gitignored).
-export const bios: { id: string; label: string; text: string }[] = [];
+// Word for word from the About page.
+const ABOUT_INTRO =
+  "Kimberly King, known as the Tough Topics Mom, is a leading voice in child sexual abuse prevention, helping families, schools, and organizations take action before abuse happens. She is the author of the best-selling, most highly recommended prevention book for children, I Said No! A Kid-to-Kid Guide to Keeping Private Parts Private, co-written with her son Zack.";
+
+export const bios: { id: string; label: string; text: string }[] = [
+  { id: "short", label: "Short bio", text: ABOUT_INTRO },
+  {
+    id: "long",
+    label: "Long bio",
+    text: `${ABOUT_INTRO}\n\nKimberly is a mom, a survivor, a Sexual Abuse Prevention and Stewards of Children Facilitator with Darkness to Light (D2L.org), and a Sexual Assault Crisis Counselor with The Rowan Center. She is also a Bark Technology Content Matter Expert, a Saprea community educator, and a Prevent Together Alliance Member. She has an MS in education from Wheelock College and teaches kindergarten. As a best-selling author, educator, and trusted prevention consultant, she partners with parents, schools, mental health professionals, and youth-serving organizations to build safer communities — one conversation at a time.`,
+  },
+];
+
+export type Interview = { outlet: string; title: string; year: string; url: string };
+
+// Every link was opened and checked on 2026-12-23. Newest first in each group.
+export const interviewGroups: { heading: string; items: Interview[] }[] = [
+  {
+    heading: "TV & News",
+    items: [
+      {
+        outlet: "FOX Rochester, Good Day Rochester",
+        title: "Expert shares advice on preparing kids to stay safe at summer camp",
+        year: "2022",
+        url: "https://foxrochester.com/news/good-day-rochester/expert-shares-advice-on-preparing-kids-to-stay-safe-at-summer-camp",
+      },
+      {
+        outlet: "ABC7 / WJLA, The Mother Side",
+        title: "The importance of discussing body safety and privacy with children",
+        year: "2021",
+        url: "https://wjla.com/features/the-mother-side/the-importance-of-discussing-body-safety-and-privacy-with-children",
+      },
+      {
+        outlet: "NBC Right Now",
+        title: "Tips to protect your kids from predators",
+        year: "2021",
+        url: "https://www.nbcrightnow.com/top_story/tips-to-protect-your-kids-from-predators/article_72b24262-96da-11eb-b4c7-13f1932fe5dd.html",
+      },
+    ],
+  },
+  {
+    heading: "Podcasts",
+    items: [
+      {
+        outlet: "Conversations with Kristi",
+        title: "The challenges parents face discussing tough topics with Kimberly King",
+        year: "2026",
+        url: "https://www.kristimcvee.com/podcasts/conversations-with-kristi/episodes/2149162411",
+      },
+      {
+        outlet: "Bark, Parenting in a Tech World",
+        title: "9 Red Flags Every Parent Needs to Know About Grooming",
+        year: "2025",
+        url: "https://www.bark.us/podcast/kimberly-king/",
+      },
+      {
+        outlet: "Gryphon House, Early Childhood Chapters",
+        title: "Body Safety for Young Children: Empowering Teachers and Caregivers",
+        year: "2024",
+        url: "https://www.gryphonhouse.com/podcast/body-safety-for-young-children",
+      },
+      {
+        outlet: "The Mom Room",
+        title: "Kimberly King on Body Safety for Children and Empowering Parents",
+        year: "2023",
+        url: "https://reneeunpolished.substack.com/p/kimberly-king-on-body-safety-for-4d2",
+      },
+      {
+        outlet: "How Humans Heal",
+        title: "Sexual Abuse Prevention: An Interview with Kimberly King",
+        year: "2023",
+        url: "https://drdoni.libsyn.com/hhh-episode-160-full-audio",
+      },
+      {
+        outlet: "Happiness through Hardship",
+        title: "The Safety Mom on Hard Topics",
+        year: "2021",
+        url: "https://prettywellness.com/hard-topics/",
+      },
+    ],
+  },
+  {
+    heading: "Print & Online",
+    items: [
+      {
+        outlet: "Incest AWARE, OutSPOKEN Series",
+        title: "Kimberly King Releases New Edition of Children\u2019s Book, I Said No!",
+        year: "2026",
+        url: "https://www.incestaware.org/post/outspoken-series-kimberly-king-releases-new-edition-of-children-s-book-i-said-no",
+      },
+      {
+        outlet: "From a Strong Place",
+        title: "An Interview with Tough Topics Mom",
+        year: "2025",
+        url: "https://www.josephineanne.com/p/an-interview-with-tough-topics-mom",
+      },
+      {
+        outlet: "Care.com",
+        title: "9 back-to-school safety tips every family should know",
+        year: "2023",
+        url: "https://www.care.com/c/back-to-school-safety-tips/",
+      },
+      {
+        outlet: "The List",
+        title: "Beware Of These Red Flags When Hiring A Babysitter",
+        year: "2023",
+        url: "https://www.thelist.com/1209773/beware-of-these-red-flags-when-hiring-a-babysitter/",
+      },
+      {
+        outlet: "Authority Magazine",
+        title: "Kimberly King On The 5 Things You Need To Be A Successful Author or Writer",
+        year: "2022",
+        url: "https://medium.com/authority-magazine/kimberly-king-on-the-5-things-you-need-to-be-a-successful-author-or-writer-5dd64f27824c",
+      },
+    ],
+  },
+];
 
 export type PressAsset = {
   label: string;
@@ -63,6 +176,11 @@ export const bookCovers: PressAsset[] = [
 
 export const mediaTopics = [
   {
+    title: "Online safety for parents of young children",
+    angle:
+      "Kimberly just completed a year\u2019s worth of research and writing about online safety for parents of young children.",
+  },
+  {
     title: "Roblox, gaming chats & online grooming",
     angle:
       "What predators actually say in game chats, the settings parents should change tonight, and how to talk to kids without banning everything.",
@@ -80,7 +198,7 @@ export const mediaTopics = [
   {
     title: "Peer & cousin boundaries (COCSA)",
     angle:
-      "Most child sexual abuse is committed by other kids and teens. Where it happens at family gatherings and the simple fixes, from the interview with 1M+ views.",
+      "Most child sexual abuse is committed by other kids and teens. Where it happens at family gatherings and the simple fixes.",
   },
   {
     title: "Teaching toddlers consent",
