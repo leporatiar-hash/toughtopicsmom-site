@@ -67,6 +67,7 @@ const MOVED_PAGES = [
   ["/body-boss-bootcamp", "/online-classes"],
   ["/the-body-safety-boss-bootcamp", "/online-classes"],
   ["/login", "/"],
+  ["/share-your-story", "/"], // retired 2026-12-26
 ];
 
 export const siteRedirects = [
