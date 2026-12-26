@@ -64,6 +64,9 @@ const MOVED_PAGES = [
   ["/i-said-no-book", "/books"],
   ["/book-for-adults", "/books"],
   ["/i-said-no-parenting-class", "/online-classes"],
+  ["/body-boss-bootcamp", "/online-classes"],
+  ["/the-body-safety-boss-bootcamp", "/online-classes"],
+  ["/login", "/"],
 ];
 
 export const siteRedirects = [
