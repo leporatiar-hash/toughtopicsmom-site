@@ -21,6 +21,21 @@ export const bios: { id: string; label: string; text: string }[] = [
   },
 ];
 
+// Big feature near the top of the Media page. Swap in the next big interview here.
+export const latestInterview = {
+  outlet: "FOX Rochester, Good Day Rochester",
+  date: "December 2026",
+  title: "Sleepover Safety Tips for New Year\u2019s Eve",
+  url: "https://foxrochester.com/news/good-day-rochester/tough-topics-moms-safety-sleepover-tips-for-new-years-eve",
+  tips: [
+    "Keep doors open",
+    "Play where an adult can see you",
+    "One person in the bathroom at a time",
+    "No phones or tablets in bedrooms",
+    "No secrets",
+  ],
+};
+
 export type Interview = { outlet: string; title: string; year: string; url: string };
 
 // Every link was opened and checked on 2026-12-23. Newest first in each group.
@@ -28,6 +43,12 @@ export const interviewGroups: { heading: string; items: Interview[] }[] = [
   {
     heading: "TV & News",
     items: [
+      {
+        outlet: "FOX Rochester, Good Day Rochester",
+        title: "Tough Topics Mom\u2019s safety sleepover tips for New Year\u2019s Eve",
+        year: "2026",
+        url: "https://foxrochester.com/news/good-day-rochester/tough-topics-moms-safety-sleepover-tips-for-new-years-eve",
+      },
       {
         outlet: "FOX Rochester, Good Day Rochester",
         title: "Expert shares advice on preparing kids to stay safe at summer camp",

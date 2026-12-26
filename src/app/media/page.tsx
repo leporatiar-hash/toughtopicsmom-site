@@ -14,6 +14,7 @@ import {
   bookCovers,
   headshots,
   interviewGroups,
+  latestInterview,
   mediaTopics,
   type PressAsset,
 } from "@/lib/media-kit";
@@ -125,6 +126,44 @@ export default function MediaPage() {
               className="object-cover"
               style={{ objectPosition: "40% 15%" }}
             />
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Latest interview */}
+      <section className="bg-accent-dark px-6 py-12 text-white sm:px-10">
+        <Reveal className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[1.2fr_1fr] md:items-center">
+          <div>
+            <p className="font-script text-2xl">✦ Just in! As seen on TV</p>
+            <h2 className="mt-2 font-serif text-3xl font-black leading-tight sm:text-5xl">
+              {latestInterview.title}
+            </h2>
+            <p className="mt-4 text-lg font-medium">
+              {latestInterview.outlet} · {latestInterview.date}
+            </p>
+            <a
+              href={latestInterview.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-7 inline-block rounded-full bg-white px-7 py-3 font-semibold text-charcoal transition-all duration-200 hover:scale-105 hover:shadow-md"
+            >
+              See the Story on FOX Rochester &rarr;
+            </a>
+          </div>
+          <div className="rounded-sm bg-white p-6 text-charcoal shadow-lg sm:p-8">
+            <p className="font-serif text-xl font-bold">
+              Kimberly&rsquo;s 5 sleepover rules
+            </p>
+            <ol className="mt-4 space-y-3">
+              {latestInterview.tips.map((tip, index) => (
+                <li key={tip} className="flex items-center gap-3">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-bold text-white">
+                    {index + 1}
+                  </span>
+                  <span>{tip}</span>
+                </li>
+              ))}
+            </ol>
           </div>
         </Reveal>
       </section>

@@ -34,7 +34,7 @@ export const sitePressMentions: PressMention[] = [
   {
     name: "FOX",
     logoSrc: "/logos/fox.svg",
-    url: "https://foxrochester.com/news/good-day-rochester/expert-shares-advice-on-preparing-kids-to-stay-safe-at-summer-camp",
+    url: "https://foxrochester.com/news/good-day-rochester/tough-topics-moms-safety-sleepover-tips-for-new-years-eve",
   },
   {
     name: "Forbes",
