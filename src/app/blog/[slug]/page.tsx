@@ -44,6 +44,7 @@ export function generateMetadata({ params }: Props): Metadata {
       title: post.title,
       description,
       publishedTime: post.date,
+      ...(post.updatedDate && { modifiedTime: post.updatedDate }),
       authors: ["Kimberly King"],
       ...(post.heroImage && { images: [post.heroImage.src] }),
     },
@@ -61,6 +62,7 @@ export default function BlogPostPage({ params }: Props) {
     headline: post.title,
     description: answers?.quickAnswer ?? post.description,
     datePublished: post.date,
+    ...(post.updatedDate && { dateModified: post.updatedDate }),
     inLanguage: "en-US",
     author: {
       "@type": "Person",
@@ -93,6 +95,18 @@ export default function BlogPostPage({ params }: Props) {
       <p className="mt-3 text-sm text-slate">
         By Kimberly King &middot;{" "}
         <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+        {post.updatedDate && (
+          <>
+            {" "}&middot; Updated{" "}
+            <time dateTime={post.updatedDate}>
+              {new Date(`${post.updatedDate}T00:00:00Z`).toLocaleDateString("en-US", {
+                month: "long",
+                year: "numeric",
+                timeZone: "UTC",
+              })}
+            </time>
+          </>
+        )}
       </p>
 
       {answers?.quickAnswer && (

@@ -23,7 +23,10 @@ const STATIC_PAGES: {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const latestPost = blogPosts.reduce(
-    (latest, post) => (post.date > latest ? post.date : latest),
+    (latest, post) => {
+      const date = post.updatedDate ?? post.date;
+      return date > latest ? date : latest;
+    },
     "",
   );
 
@@ -38,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...blogPosts.map((post) => ({
       url: `${SITE_URL}/blog/${post.slug}`,
-      lastModified: post.date,
+      lastModified: post.updatedDate ?? post.date,
       changeFrequency: "yearly" as const,
       priority: 0.6,
     })),

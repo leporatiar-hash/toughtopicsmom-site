@@ -56,8 +56,15 @@ export default function SpeakingPage() {
         <div className="mx-auto flex max-w-5xl flex-col gap-10 lg:flex-row lg:items-center">
           <Reveal className="flex-1">
             <h1 className="text-4xl font-bold text-brand-dark sm:text-5xl">
-              Empowered Adults. Protected Kids.
+              Child Sexual Abuse Prevention Speaker and Educator
             </h1>
+            <p className="mt-4 text-xl font-medium text-gray-700">
+              Training for schools, parents and organizations in Fairfield
+              County, Connecticut, and beyond
+            </p>
+            <p className="mt-4 text-xl font-semibold italic text-brand-dark">
+              Empowered Adults. Protected Kids.
+            </p>
             <p className="mt-4 text-lg font-medium text-gray-700">
               Body safety and sexual abuse prevention are possible when
               safe adults are empowered to reduce risk, implement real
