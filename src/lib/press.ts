@@ -3,6 +3,8 @@ export type PressMention = {
   // Path under /public, e.g. "/logos/harvard-gse.svg". Leave unset to show
   // a text chip with the name instead — swap in once a real logo file exists.
   logoSrc?: string;
+  // The article or segment behind the mention. Linked from the homepage.
+  url?: string;
 };
 
 export type FeaturedPress = {
@@ -19,11 +21,31 @@ export const featuredPress: FeaturedPress = {
 };
 
 export const sitePressMentions: PressMention[] = [
-  { name: "ABC", logoSrc: "/logos/abc.svg" },
-  { name: "NBC", logoSrc: "/logos/nbc.svg" },
-  { name: "FOX", logoSrc: "/logos/fox.svg" },
-  { name: "Forbes", logoSrc: "/logos/forbes.svg" },
-  { name: "Harvard Graduate School of Education", logoSrc: "/logos/harvard-gse.svg" },
+  {
+    name: "ABC",
+    logoSrc: "/logos/abc.svg",
+    url: "https://wjla.com/features/the-mother-side/the-importance-of-discussing-body-safety-and-privacy-with-children",
+  },
+  {
+    name: "NBC",
+    logoSrc: "/logos/nbc.svg",
+    url: "https://www.nbcrightnow.com/top_story/tips-to-protect-your-kids-from-predators/article_72b24262-96da-11eb-b4c7-13f1932fe5dd.html",
+  },
+  {
+    name: "FOX",
+    logoSrc: "/logos/fox.svg",
+    url: "https://foxrochester.com/news/good-day-rochester/expert-shares-advice-on-preparing-kids-to-stay-safe-at-summer-camp",
+  },
+  {
+    name: "Forbes",
+    logoSrc: "/logos/forbes.svg",
+    url: "https://www.forbes.com/sites/gingergentile/2024/02/08/go-from-yelling-to-zen-stress-taming-tips-for-divorcing-moms/",
+  },
+  {
+    name: "Harvard Graduate School of Education",
+    logoSrc: "/logos/harvard-gse.svg",
+    url: "https://www.gse.harvard.edu/ideas/usable-knowledge/18/12/consent-every-age",
+  },
   { name: "Mayo Clinic", logoSrc: "/logos/mayo-clinic.svg" },
 ];
 

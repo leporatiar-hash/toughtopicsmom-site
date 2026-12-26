@@ -202,14 +202,26 @@ export default function HomePage() {
             className="mt-8 flex flex-wrap items-center justify-center gap-3"
             delay={0.1}
           >
-            {sitePressMentions.map((mention) => (
-              <span
-                key={mention.name}
-                className="rounded-full border-[1.5px] border-mist bg-cream px-5 py-2 text-sm text-charcoal"
-              >
-                {mention.name}
-              </span>
-            ))}
+            {sitePressMentions.map((mention) =>
+              mention.url ? (
+                <a
+                  key={mention.name}
+                  href={mention.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border-[1.5px] border-mist bg-cream px-5 py-2 text-sm text-charcoal underline-offset-4 hover:underline"
+                >
+                  {mention.name}
+                </a>
+              ) : (
+                <span
+                  key={mention.name}
+                  className="rounded-full border-[1.5px] border-mist bg-cream px-5 py-2 text-sm text-charcoal"
+                >
+                  {mention.name}
+                </span>
+              ),
+            )}
           </Reveal>
         </div>
       </section>

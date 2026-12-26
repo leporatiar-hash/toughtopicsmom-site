@@ -105,6 +105,12 @@ export const interviewGroups: { heading: string; items: Interview[] }[] = [
         url: "https://www.josephineanne.com/p/an-interview-with-tough-topics-mom",
       },
       {
+        outlet: "Forbes",
+        title: "Go From Yelling to Zen: Stress-Taming Tips For Divorcing Moms",
+        year: "2024",
+        url: "https://www.forbes.com/sites/gingergentile/2024/02/08/go-from-yelling-to-zen-stress-taming-tips-for-divorcing-moms/",
+      },
+      {
         outlet: "Care.com",
         title: "9 back-to-school safety tips every family should know",
         year: "2023",
@@ -121,6 +127,12 @@ export const interviewGroups: { heading: string; items: Interview[] }[] = [
         title: "Kimberly King On The 5 Things You Need To Be A Successful Author or Writer",
         year: "2022",
         url: "https://medium.com/authority-magazine/kimberly-king-on-the-5-things-you-need-to-be-a-successful-author-or-writer-5dd64f27824c",
+      },
+      {
+        outlet: "Harvard Graduate School of Education",
+        title: "Consent at Every Age (lists I Said No!)",
+        year: "2018",
+        url: "https://www.gse.harvard.edu/ideas/usable-knowledge/18/12/consent-every-age",
       },
     ],
   },
