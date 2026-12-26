@@ -68,12 +68,13 @@ const person = {
     "Erin's Law",
   ],
   subjectOf: [
+    // PodcastEpisode, not VideoObject: this graph is on every page, and
+    // Google reports a VideoObject on pages where the video can't be watched.
     {
-      "@type": "VideoObject",
+      "@type": "PodcastEpisode",
       name: "Kimberly King on the Bark Technologies Podcast: 9 Red Flags Every Parent Needs to Know About Grooming",
       url: BARK_INTERVIEW_URL,
-      embedUrl: "https://www.youtube.com/embed/hqB6RrR5HaI",
-      thumbnailUrl: "https://i.ytimg.com/vi/hqB6RrR5HaI/hqdefault.jpg",
+      datePublished: "2025-12-17",
     },
     {
       "@type": "Article",
