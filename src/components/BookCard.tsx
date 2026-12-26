@@ -8,6 +8,13 @@ export default function BookCard({ book }: { book: Book }) {
   const primaryLink = buyLinks.find((link) => link.primary) ?? buyLinks[0];
   const secondaryLinks = buyLinks.filter((link) => link !== primaryLink);
 
+  const details = [
+    book.ageRange ?? book.audience,
+    book.format,
+    [book.publisher, book.year].filter(Boolean).join(", "),
+    book.isbn && `ISBN ${book.isbn}`,
+  ].filter(Boolean);
+
   return (
     <article
       className={`flex flex-col gap-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg sm:flex-row ${
@@ -48,6 +55,12 @@ export default function BookCard({ book }: { book: Book }) {
         >
           {book.title}
         </h2>
+        {book.byline && (
+          <p className="mt-1 font-medium text-gray-700">{book.byline}</p>
+        )}
+        {details.length > 0 && (
+          <p className="mt-1 text-sm text-gray-500">{details.join(" · ")}</p>
+        )}
         <p className="mt-3 flex-1 text-gray-600">{book.description}</p>
 
         {book.bulkOrderNote && (

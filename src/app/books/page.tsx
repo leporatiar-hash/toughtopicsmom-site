@@ -53,6 +53,25 @@ export default function BooksPage() {
         ))}
       </div>
 
+      <div className="mt-10 rounded-2xl border border-gray-200 bg-cream p-6 text-center">
+        <h2 className="text-xl font-bold text-brand-dark">Bulk Discounts</h2>
+        <p className="mx-auto mt-2 max-w-2xl text-gray-600">
+          When you order more than 25 copies of <em>I Said No!</em>, you
+          qualify for 40% off your order, plus shipping. Contact me at{" "}
+          <a
+            href="mailto:kimberly@toughtopicsmom.com"
+            className="font-medium text-brand-dark underline hover:text-accent"
+          >
+            kimberly@toughtopicsmom.com
+          </a>{" "}
+          for more information about bulk sales, discounts, and donations.
+        </p>
+      </div>
+
+      <p className="mt-8 text-center text-sm italic text-slate">
+        Please NOTE: As an Amazon Associate, I earn from qualifying purchases.
+      </p>
+
       {booksFaqs.length > 0 && (
         <Reveal className="mt-16">
           <FaqSection faqs={booksFaqs} heading="Questions About the Books" />
