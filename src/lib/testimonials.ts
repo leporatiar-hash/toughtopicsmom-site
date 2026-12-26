@@ -20,9 +20,9 @@ export const testimonials: Testimonial[] = [
     role: "PhD, LCSW, Chief Clinical Officer at Saprea",
   },
   {
-    quote: "I Said No! is one of those books...both clear and empowering.",
+    quote: "I Said No! is a great tool to help parents and professionals teach children about body safety.",
     author: "Shawna Wollbrink",
-    role: "RN, Mayo Clinic Center for Safe and Healthy Children",
+    role: "RN, Mayo Clinic Center for Safe and Healthy Children and Adolescents",
   },
   {
     quote: "I Said No! provides easy-to-understand guidelines for children.",
@@ -32,8 +32,8 @@ export const testimonials: Testimonial[] = [
   {
     quote:
       "This book is a conversation starter, a confidence builder, and a potential lifesaver.",
-    author: "Nicki Reisberg",
-    role: "Scrolling to Death",
+    author: "Jane Epstein",
+    role: "TEDx speaker, author and cofounder of 5WAVES.org",
   },
   {
     quote:
